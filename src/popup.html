@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Authenticator</title>
+    <link rel="stylesheet" href="./popup.css">
+  </head>
+  <body>
+    <div id="container" class="container">
+      <div id="progress" class="progress">
+        <div class="bar" id="progressBar">
+          <div class="progress-color"></div>
+        </div>
+      </div>
+      <div class="header">
+        <div class="title">Authenticator</div>
+        <div class="menus">
+          <button id="uploadBtn" class="menu">上传</button>
+          <button id="settingsBtn" class="menu">设置</button>
+          <label class="switch" title="主题">
+            <input id="themeSwitch" type="checkbox" />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+      <div class="list" id="cardList"></div>
+    </div>
+    <script type="module" src="./popup.js"></script>
+  </body>
+</html>

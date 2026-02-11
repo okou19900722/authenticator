@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Authenticator",
+  "version": "0.1.0",
+  "action": {
+    "default_title": "Authenticator",
+    "default_popup": "src/popup.html"
+  },
+  "options_page": "src/options.html",
+  "permissions": ["storage", "contextMenus"],
+  "host_permissions": ["https://api.github.com/*"],
+  "background": {
+    "service_worker": "src/service_worker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["src/content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

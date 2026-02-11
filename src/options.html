@@ -1,0 +1,37 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Authenticator 设置</title>
+    <link rel="stylesheet" href="./options.css">
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="header">
+        <h2 class="title">配置</h2>
+        <div class="menus">
+          <label class="switch" title="主题">
+            <input id="optThemeSwitch" type="checkbox" />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+      <label>平台
+        <select id="platform" class="select">
+          <option value="github">github</option>
+        </select>
+      </label>
+      <label>Token<input id="token" class="input"/></label>
+      <label>仓库所有者<input id="owner" class="input"/></label>
+      <label>仓库名<input id="repo" class="input"/></label>
+      <label>文件路径<input id="filePath" class="input" value="authenticator.dat"/></label>
+      <label>公钥PEM<textarea id="publicKeyPem" class="area"></textarea></label>
+      <label>私钥PEM<textarea id="privateKeyPem" class="area"></textarea></label>
+      <div class="row">
+        <button id="saveBtn" class="btn">保存</button>
+      </div>
+    </div>
+    <script type="module" src="./options.js"></script>
+  </body>
+</html>
