@@ -2,6 +2,13 @@
   "manifest_version": 3,
   "name": "Authenticator",
   "version": "0.1.0",
+  "icons": {
+    "16": "assets/logo-dark-16.png",
+    "32": "assets/logo-dark-32.png",
+    "48": "assets/logo-dark-48.png",
+    "64": "assets/logo-dark-64.png",
+    "200": "assets/logo-dark-200.png"
+  },
   "action": {
     "default_title": "Authenticator",
     "default_popup": "src/popup.html"

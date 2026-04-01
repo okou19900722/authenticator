@@ -155,6 +155,7 @@ function renderEditorInline(container, item, saveAction) {
             name: name.value || '',
             issuer: issuer.value || '',
             secret: secret.value || '',
+            base32: true,
             type: typeSel.value,
             algorithm: algSel.value,
             digits: Number(digitsSel.value),
