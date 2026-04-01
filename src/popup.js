@@ -71,8 +71,8 @@ async function renderCard(item, idx) {
 
   await updateCodeLoop(item, left)
 
-  div.onclick = async () => {
-      // console.log(left.textContent);
+  left.onclick = async () => {
+      console.log(left.textContent);
       await navigator.clipboard.writeText(left.textContent);
   }
 }
