@@ -45,11 +45,40 @@ async function renderCard(item, idx) {
   left.textContent = '------'
 
   const right = document.createElement('div')
-  right.className = 'meta'
+  right.className = 'code-right'
+  const meta = document.createElement('div')
+  meta.className = 'meta'
   const parts = []
   if (item.issuer) parts.push(item.issuer)
   if (item.name) parts.push(item.name)
-  right.textContent = parts.join(' | ')
+  meta.innerHTML = parts.join(' | ') + " |&nbsp;"
+
+  const preview = document.createElement('div')
+  preview.className = 'preview'
+  preview.textContent = "预览"
+  let qrcodePreview = document.getElementById("qrcode");
+  qrcodePreview.style.display = "none";
+  preview.onmouseenter = () => {
+    qrcodePreview.style.display = "flex";
+    qrcodePreview.innerHTML = '';
+    let text = `otpauth://${item.type.toLowerCase()}/xxx:${encodeURI(item.name)}?issuer=${encodeURI(item.issuer)}&secret=${item.secret.trim()}&algorithm=${item.algorithm}&digits=${item.digits}&period=30`;
+    console.log(text)
+    new QRCode(qrcodePreview, {
+      text: text,
+      width: 128,
+      height: 128,
+      colorDark: "#000000",
+      colorLight: "#ffffff",
+      correctLevel: QRCode.CorrectLevel.L
+    });
+  }
+  preview.onmouseleave = () => {
+    qrcodePreview.style.display = "none";
+    qrcodePreview.innerHTML = '';
+  }
+
+  right.appendChild(meta)
+  right.appendChild(preview)
 
   const del = document.createElement('button')
   del.className = 'icon-btn delete'
