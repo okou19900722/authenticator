@@ -56,14 +56,15 @@ async function renderCard(item, idx) {
   const preview = document.createElement('div')
   preview.className = 'preview'
   preview.textContent = "预览"
-  let qrcodePreview = document.getElementById("qrcode");
+  let qrcodePreview = document.getElementById("qrcode-preview");
+  let qrcodeNode = document.getElementById("qrcode");
   qrcodePreview.style.display = "none";
   preview.onmouseenter = () => {
     qrcodePreview.style.display = "flex";
-    qrcodePreview.innerHTML = '';
+    qrcodeNode.innerHTML = '';
     let text = `otpauth://${item.type.toLowerCase()}/xxx:${encodeURI(item.name)}?issuer=${encodeURI(item.issuer)}&secret=${item.secret.trim()}&algorithm=${item.algorithm}&digits=${item.digits}&period=30`;
     console.log(text)
-    new QRCode(qrcodePreview, {
+    new QRCode(qrcodeNode, {
       text: text,
       width: 128,
       height: 128,
@@ -74,7 +75,7 @@ async function renderCard(item, idx) {
   }
   preview.onmouseleave = () => {
     qrcodePreview.style.display = "none";
-    qrcodePreview.innerHTML = '';
+    qrcodeNode.innerHTML = '';
   }
 
   right.appendChild(meta)
